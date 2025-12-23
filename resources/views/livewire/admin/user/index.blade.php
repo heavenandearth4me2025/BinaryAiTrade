@@ -47,6 +47,14 @@
                         required
                     />
 
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Role</label>
+                        <select wire:model="role" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Role</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+
                     <label for="amount" class="block text-white text-sm font-medium">Password</label>
                     <input
                         type="password"
@@ -122,6 +130,14 @@
                     @error('email')
                         <p class="text-red-400 text-sm">{{$message}}</p>
                     @enderror
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Role</label>
+                        <select wire:model="role" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Role</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
 
                     <label for="amount" class="block text-white text-sm font-medium">Password</label>
                     <input

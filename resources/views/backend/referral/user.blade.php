@@ -14,7 +14,7 @@
                 .then(() => {
                 const status = document.getElementById("refLink");
                 status.textContent = "Copied!";
-                
+                 
                 // Clear the text after 5 seconds
                 setTimeout(() => {
                     status.textContent = "";

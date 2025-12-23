@@ -92,6 +92,10 @@ Route::get('deriv-form', function(){
     return view('deriv-form');
 });
 
+Route::get('invested', function(){
+    return view('investment');
+});
+
 Route::get('get-result', function(){
     dd(Session::get('access_token'));
 });
@@ -108,7 +112,10 @@ Route::get('sol', function(){
     $sol = app()->call('App\\Services\\Wallets\\SolanaWallet@generateSolanaWallet');
     $bnb = app()->call('App\\Services\\Wallets\\BnbWallet@generateBnbWallet');
     $eth = app()->call('App\\Services\\Wallets\\EtherWallet@generateEthereumWallet');
-    dd([$bnb['address'], $eth['address'], $sol['address'] ]);
+    $stellar = app()->call('App\\Services\\Wallets\\StellarWallet@generateStellar');
+    //dd([$bnb['address'], $eth['address'], $sol['address'] ]);
+    dd($stellar);
+
 });
 
 

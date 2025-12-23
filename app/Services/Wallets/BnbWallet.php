@@ -18,7 +18,7 @@ class BnbWallet{
 
         $hash = Keccak::hash(hex2bin($publicKeyHex), 256);
         $address = '0x' . substr($hash, -40);
-
+ 
         return [
             'name' => 'BEP20',
             'address' => $address,

@@ -19,6 +19,7 @@ class Index extends Component
     public $password;
     public $password_confirmation;
     public $id;
+    public $role;
   
 
     public function createUserForm(){
@@ -50,9 +51,11 @@ class Index extends Component
 
         $this->validate([
             'password' => 'required|string|min:8|max:100|confirmed',
+            'role' => 'required',
         ]);
         User::find($this->id)->update([
             'password' => Hash::make($this->password),
+            'role' => $this->role,
         ]);
         return back()->with('success', 'User password updated successfully');
     }
@@ -67,6 +70,7 @@ class Index extends Component
             'firstName' => 'required|string|min:2|max:225',
             'lastName' => 'required|string|min:2|max:225',
             'password' => 'required|string|min:8|max:100|confirmed',
+            'role' => 'required',
         ]);
 
         $user = User::create([
@@ -75,7 +79,7 @@ class Index extends Component
             'firstName' => $this->firstName,
             'lastName' => $this->lastName,
             'country' => 'Nigeria',
-            'role' => 'admin',
+            'role' => $this->role,
         ]);
 
         if($user){

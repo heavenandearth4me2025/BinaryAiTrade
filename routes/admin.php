@@ -23,4 +23,8 @@ Route::middleware(['auth', AdminMiddleware::class])->group(function () {
     Route::get('admin/users', function(){
         return view('backend.admin.user.index');
     })->name('admin.users');
+
+    Route::get('admin/manual-trader', function(){
+        return view('backend.admin.manualTrade.index');
+    })->name('admin.manual-trader');
 });

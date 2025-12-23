@@ -41,5 +41,13 @@ Route::group(['prefix' => 'user', 'middleware' => ['auth']], function () {
     Route::get('know-your-customer', function(){
         return view('backend.kyc.index');
     })->name('user.kyc');
+
+    Route::get('loan', function(){
+        return view('backend.loan.index');
+    })->name('user.loan');
+
+    Route::get('option/trade-history', function(){
+        return view('backend.option.history');
+    })->name('user.option-history');
 });
 

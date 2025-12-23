@@ -29,6 +29,9 @@ class Ai extends Component
         try {
 
             $account = auth()->user()->account;
+            if($account->balance < $amount){
+                return redirect()->back()->with('error', 'Insufficient funds. Please fund your account to proceed');
+            }
             if($account->balance >= $amount){
                 //updating user account
                 $bal = $account->balance;
@@ -68,8 +71,6 @@ class Ai extends Component
                 }
 
                 session()->flash('success', 'You have successfully purchased trading Bot. ');
-            }else{
-                session()->flash('error', 'Insufficient funds. Please fund your account to proceed');
             }
 
         } catch (\Throwable $th) {

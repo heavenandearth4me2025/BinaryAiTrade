@@ -1,6 +1,7 @@
 <?php
 namespace App\Livewire\Option;
 
+use Carbon\Carbon;
 use App\Models\Option;
 use Livewire\Component;
 use App\Models\CompanyAccount;
@@ -8,10 +9,23 @@ use Illuminate\Support\Facades\Auth;
 
 class TradeTracker extends Component
 {
-    protected $listeners = ['createTrade' => 'createTrade', 'finalizeTrade' => 'finalizeTrade'];
+    public $token; 
+
+    public $show = false;
+
+    public $enableTime;
+
+    public function show()
+    {
+        $this->show = true;
+    }
+
+    protected $listeners = ['createTrade' => 'createTrade', 'finalizeTrade' => 'finalizeTrade', 'showSignalModal' => 'show'];
 
     public function createTrade(string $contract_id, $amount, string $contractType)
     {
+        $this->enableTime = Carbon::now()->addSeconds(120);
+
         Option::create([
             'contract_id' => $contract_id,
             'user_id' => auth()->user()->id,
@@ -44,6 +58,8 @@ class TradeTracker extends Component
 
     public function render()
     {
+        $this->token = config('services.deriv.token');
+        //dd($this->token);
         return view('livewire.option.trade-tracker');
     }
 }

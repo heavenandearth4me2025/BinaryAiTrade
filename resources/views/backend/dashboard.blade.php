@@ -11,7 +11,7 @@
         }
 
         button a, button span, button {
-            font-size: 9px;
+            font-size: 7.4px;
             width: auto !important;
         }
     }
@@ -50,13 +50,20 @@
             </div>
         </div>
         <div class="wallet-actions" style=" margin-bottom: 2rem; padding: 10px; display: flex; justify-content: space-between; align-items: center;">
-            <button style="background-color: black;" onclick="copyLink()"> 
+            <button class="text-xs px-2 py-1 rounded bg-blue-500 text-white" style="background-color: black;" onclick="copyLink()"> 
                 <a href="{{route('deposit')}}" style="color: white;">Deposit</a>
             </button>
-            <button style="background-color: black;"><a href="{{route('wallets')}}" style="color: white;">Transfer</a></button>
-            <button style="background-color: black;"><a href="{{route('user.transfer')}}" style="color: white;">Withdraw</a></button>
+            <button class="text-xs px-2 py-1 rounded bg-blue-500 text-white" style="background-color: black;"><a href="{{route('wallets')}}" style="color: white;">Transfer</a></button>
+            <button class="text-xs px-2 py-1 rounded bg-blue-500 text-white" style="background-color: black;"><a href="{{route('user.transfer')}}" style="color: white;">Withdraw</a></button>
+            <button class="text-xs px-2 py-1 rounded bg-blue-500 text-white" style="background-color: black;"><a href="{{route('user.loan')}}" style="color: white;">Loan</a></button>
             <livewire:referral-system />
         </div>
+
+        <!-- I want to add the slider here -->
+
+            <livewire:dashboard.recent-withdrawal />
+
+        <!-- I want the slider to end here -->
     </div>
     
     @section('script')

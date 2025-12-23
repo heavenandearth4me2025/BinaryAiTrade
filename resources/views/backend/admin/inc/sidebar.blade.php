@@ -7,6 +7,7 @@
         <a href="{{route('admin.wallet-fund')}}" class="block text-gray-300 hover:text-white">Fund Wallet</a>
         <a href="{{route('admin.wallet-create')}}" class="block text-gray-300 hover:text-white">Create Wallet</a>
         <a href="{{route('admin.wallet-users')}}" class="block text-gray-300 hover:text-white">Users Wallet</a>
+        <a href="{{route('admin.manual-trader')}}" class="block text-gray-300 hover:text-white">Manual Trader</a>
         <a href="#" class="block text-gray-300 hover:text-white">
           <form action="{{route('logout')}}" method="post">
             @csrf

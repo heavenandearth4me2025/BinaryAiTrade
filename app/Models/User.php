@@ -8,6 +8,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\LoanActivation;
+use App\Models\LoanReferral;
 
 class User extends Authenticatable
 {
@@ -29,6 +31,7 @@ class User extends Authenticatable
         'terms',
         'referral_code',
         'referrer_id',
+        'role',
      ];
 
     /**
@@ -90,6 +93,34 @@ class User extends Authenticatable
 
     public function kyc(){
         return $this->hasOne(Kyc::class);
+    }
+
+    public function loans() {
+    return $this->hasMany(Loan::class);
+    }
+
+    public function loanActivation() {
+        return $this->hasMany(LoanActivation::class);
+    }
+
+    public function referralsGiven() {
+        return $this->hasMany(LoanReferral::class, 'referrer_id');
+    }
+
+    public function referralsReceived() {
+        return $this->hasMany(LoanReferral::class, 'referred_id');
+    }
+
+    public function getLoanEligibleAttribute()
+    {
+        $activation = $this->loanActivation;
+        $referredCount = $this->referralsGiven()->where('payment_completed', true)->count();
+
+        return $activation && $activation->paid_activation_fee && $referredCount >= 10;
+    }
+
+    public function LoanReferred(){
+        return $this->hasOne(LoanRef::class, 'referred_id');
     }
     
 }

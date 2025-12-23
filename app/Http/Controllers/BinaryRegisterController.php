@@ -5,12 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Pin;
 use App\Models\User;
 use App\Models\Account;
+use App\Models\LoanRef;
 use App\Models\BnbWallet;
 use App\Models\EthWallet;
 use App\Models\SolWallet;
 use App\Models\BotAccount;
 use Illuminate\Http\Request;
 use App\Models\OptionAccount;
+use App\Models\LoanActivation;
 use App\Models\ReferralAccount;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -18,6 +20,7 @@ use Illuminate\Support\Facades\Validator;
 class BinaryRegisterController extends Controller
 {
     public $referrer_id;
+    public $loan_referrer_id;
 
     public function showRegistrationForm()
     {
@@ -51,6 +54,15 @@ class BinaryRegisterController extends Controller
             }
         }
 
+        if ($request->loanRef) {
+            $referrer = LoanActivation::where('affiliate_code', $request->loanRef)->first();
+            //dd($referrer);
+           if ($referrer) {
+               $this->loan_referrer_id = $referrer->user_id;
+               
+            }
+        }
+
 
         $user = User::create([
             'email' => $request->email,
@@ -69,6 +81,10 @@ class BinaryRegisterController extends Controller
             OptionAccount::create(['account_id' => $acc->id]);
             BotAccount::create(['account_id' => $acc->id]);
             ReferralAccount::create(['user_id' => $user->id]);
+            LoanRef::create([
+                'referred_id' => $user->id,
+                'referrer_id' => $this->loan_referrer_id,
+            ]);
             if($acc){
                 Pin::create([
                     'account_id' => $acc->id, 

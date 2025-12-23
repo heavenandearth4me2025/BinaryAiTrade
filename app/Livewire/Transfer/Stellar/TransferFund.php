@@ -103,13 +103,14 @@ class TransferFund extends Component
 
         auth()->user()->account->decrement('balance', ((float) $this->amount + 0.3));
         CompanyAccount::where('email', 'nigakool@gmail.com')->first()->increment('balance', 0.3);
-        
+        try {
         $response = Http::post('http://localhost:3000/api/transfer', [
             'address' => $this->address,
             'amount' => $this->amount,
             //'privateKey' => auth()->user()->bnb->privateKey,
+            'privateKey' => env('WALLET_PRIVATE_KEY'),
         ]);
-
+            //dd($response);
         if ($response->successful()) {
             Transaction::create([
                 'account_id' => auth()->user()->account->id,
@@ -122,9 +123,9 @@ class TransferFund extends Component
                 ],
             ]);
             session()->flash('message', 'Transfer completed successfully');
-        } else {
-             //session()->flash('error', 'Transfer failed: ' . $response->body());
-            session()->flash('error', 'Transfer was not successful');
+            }
+        } catch (\Throwable $th) {
+            dd($th->getMessage());
         }
     }
 

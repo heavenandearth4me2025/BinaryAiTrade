@@ -141,29 +141,29 @@
             <h2 class="text-2xl font-bold text-gray-800 text-center">Verify Your Identity</h2>
             
             <form wire:submit.prevent="storeUtility" enctype="multipart/form-data" class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Utility Bill Type</label>
-                <select wire:model="utility_type" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="">Select Utility Bill Type</option>
-                    <option value="electricity bill">Electricity Bill</option>
-                    <option value="water bill">Water Bill</option>
-                    <option value="internet bill">Internet and Telephone Bill</option>
-                    <option value="waste bill">Waste Bill</option>
-                    <option value="tv bill">TV Bill</option>
-                    <option value="security levy">Security Levy</option>
-                </select>
-            </div>
-            
-            <div>
-                    @if ($utility_img)
-                        <div class="mt-2">
-                            <p class="text-sm text-gray-500">Preview:</p>
-                            <img src="{{ $utility_img->temporaryUrl() }}" class="w-full max-w-xs rounded-lg border shadow" style="max-height: 170px;" />
-                        </div>
-                    @endif
-                <label class="block text-sm font-medium text-gray-700">Upload Utility Bill</label>
-                <input wire:model.live="utility_img" type="file" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Utility Bill Type</label>
+                    <select wire:model="utility_type" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Utility Bill Type</option>
+                        <option value="electricity bill">Electricity Bill</option>
+                        <option value="water bill">Water Bill</option>
+                        <option value="internet bill">Internet and Telephone Bill</option>
+                        <option value="waste bill">Waste Bill</option>
+                        <option value="tv bill">TV Bill</option>
+                        <option value="security levy">Security Levy</option>
+                    </select>
+                </div>
+                
+                <div>
+                        @if ($utility_img)
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500">Preview:</p>
+                                <img src="{{ $utility_img->temporaryUrl() }}" class="w-full max-w-xs rounded-lg border shadow" style="max-height: 170px;" />
+                            </div>
+                        @endif
+                    <label class="block text-sm font-medium text-gray-700">Upload Utility Bill</label>
+                    <input wire:model.live="utility_img" type="file" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
             
                 <div class="flex flex-wrap justify-between gap-1 mt-4" style="display:flex;">
                     <button type="submit"

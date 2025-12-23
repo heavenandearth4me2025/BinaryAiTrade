@@ -11,7 +11,21 @@
     @livewireStyles
 
     <script src="https://cdn.tailwindcss.com"></script>
-  
+    <style>
+        @keyframes slide {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+        }
+
+        .animate-slide {
+            animation: slide 30s linear infinite;
+        }
+
+        .rtl-slider {
+            direction: rtl;
+        }
+
+    </style>
     <link rel="stylesheet" href="{{url('binary/latest.css')}}">
     @yield('style')
     @yield('special-script')

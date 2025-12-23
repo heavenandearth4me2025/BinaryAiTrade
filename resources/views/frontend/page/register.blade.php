@@ -34,19 +34,19 @@
             </div>
 
             <label for="email" style="margin-top: 1rem;">E-mail</label>
-            <input type="email" id="email" name="email">
+            <input type="email" id="one" name="email">
             @error('email')
                 <span class="alert alert-danger">{{$message}}</span>
             @enderror
 
             <label for="email" style="margin-top: 1rem;">Password</label>
-            <input type="password" id="email" name="password">
+            <input type="password" id="two" name="password">
             @error('password')
                 <span class="alert alert-danger">{{$message}}</span>
             @enderror
 
             <label for="email" style="margin-top: 1rem;">Confirm password</label>
-            <input type="password" id="email" name="password_confirmation">
+            <input type="password" id="three" name="password_confirmation">
             @error('password_confirmation')
                 <span class="alert alert-danger">{{$message}}</span>
             @enderror
@@ -61,12 +61,13 @@
                 <a href="{{url('login')}}">Already have an account? Login</a>
             </label>
             <input type="hidden" name="ref" id="referral-code">
+            <input type="hidden" name="loanRef" id="loan-referral-code">
 
             <button type="submit">OPEN AN ACCOUNT</button>
         </form>
     </div>
 
-    <script>
+<script>
     const urlParams = new URLSearchParams(window.location.search);
     const referralCode = urlParams.get('ref');
 
@@ -96,5 +97,41 @@
             localStorage.removeItem('referralExpiry');
         }
     }
+
 </script>
+
+<script>
+  // First, store any new loan referral code from the URL
+  const loanUrlParams = new URLSearchParams(window.location.search);
+  const newLoanCode = loanUrlParams.get('loanRef');
+
+  if (newLoanCode) {
+    const expiryDate = new Date();
+    expiryDate.setMonth(expiryDate.getMonth() + 1); // Set expiry one month ahead
+    localStorage.setItem('LoanReferralCode', newLoanCode);
+    localStorage.setItem('LoanReferralExpiry', expiryDate.getTime().toString());
+  }
+
+  // Now retrieve stored data and check validity
+  const storedLoanCode = localStorage.getItem('LoanReferralCode');
+
+  const storedLoanExpiry = localStorage.getItem('LoanReferralExpiry');
+  if (storedLoanCode && storedLoanExpiry) {
+    const now = Date.now();
+    const expiryTimestamp = parseInt(storedLoanExpiry, 10);
+
+    if (now <= expiryTimestamp) {
+      const inputField = document.getElementById('loan-referral-code');
+      if (inputField) {
+        inputField.value = storedLoanCode;
+        console.log('Loaded referral code:', storedLoanCode);
+      }
+    } else {
+      // Expired: clean up storage
+      localStorage.removeItem('LoanReferralCode');
+      localStorage.removeItem('LoanReferralExpiry');
+    }
+  }
+</script>
+
 @endsection
